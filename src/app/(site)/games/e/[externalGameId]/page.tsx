@@ -6,8 +6,9 @@ import VideoGameDetail from '@/components/videoGames/VideoGameDetail'
 import { getVideoGameByExternalId } from '@/services/api/videoGames'
 import { parseExternalVideoGameData } from '@/services/externalVideoGames'
 
-export default async function ExternalGameDetailPage({ params }: { params: { externalGameId: string } }) {
-	const externalGameId = Number(params.externalGameId)
+export default async function ExternalGameDetailPage({ params }: { params: Promise<{ externalGameId: string }> }) {
+	const { externalGameId: externalGameIdParam } = await params
+	const externalGameId = Number(externalGameIdParam)
 	const localGameData = await getVideoGameByExternalId(externalGameId, true)
 
 	const externalGameData = localGameData ? null : await getVideoGameByIdFromExternalApi(externalGameId)

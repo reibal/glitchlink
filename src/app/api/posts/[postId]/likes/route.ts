@@ -3,11 +3,11 @@ import { addLikeToPost, getPostById, removeLikeFromPost } from '@/services/api/p
 import { getUserFromSession } from '@/services/auth'
 import { NextRequest } from 'next/server'
 
-export async function PATCH(_request: NextRequest, { params }: { params: { postId: string } }) {
+export async function PATCH(_request: NextRequest, { params }: { params: Promise<{ postId: string }> }) {
 
 	const user = await getUserFromSession()
 
-	const {postId} = params
+	const { postId } = await params
 	const post = await getPostById(postId)
 	// Check if the post exists
 	if (!post) {

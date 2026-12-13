@@ -16,8 +16,7 @@ import { toast } from 'sonner'
 import { Button } from '../ui/button'
 import { updatePost } from '@/services/api/posts'
 import { ReportPostModal } from './ReportModal'
-
-import '@github/relative-time-element'
+import { RelativeTime } from '../common/RelativeTime'
 
 interface PostProps {
 	post: CompletePost
@@ -140,9 +139,9 @@ export function Post({ post, loggedUserId }: PostProps) {
 							</div>
 							<div className='hidden sm:block'>
 								<p className="text-sm text-muted opacity-60 italic">
-									<relative-time
+									<RelativeTime
 										title='Post creation date'
-										datetime={post.createdAt.toISOString()}
+										datetime={post.createdAt}
 										tense='past'
 									/>
 								</p>

@@ -4,8 +4,8 @@ import { getVideoGameById } from '@/services/api/videoGames'
 import VideoGameDetailError from '../error'
 import VideoGameDetail from '@/components/videoGames/VideoGameDetail'
 
-export default async function LocalGameDetailPage({ params }: { params: { gameId: string } }) {
-	const gameId = params.gameId
+export default async function LocalGameDetailPage({ params }: { params: Promise<{ gameId: string }> }) {
+	const { gameId } = await params
 	const game = await getVideoGameById(gameId, true)
 	if (!game) return <VideoGameDetailError />
 

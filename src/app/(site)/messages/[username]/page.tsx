@@ -4,9 +4,9 @@ import { getUserFromSession } from '@/services/auth'
 import { getUser } from '@/services/api/users'
 import { InitConversations } from '@/components/conversations/InitConversations'
 
-export default async function ConversationPage({ params }: { params: { username: string } }) {
+export default async function ConversationPage({ params }: { params: Promise<{ username: string }> }) {
 
-	const { username } = params
+	const { username } = await params
 
 	const [loggedUser, targetUser] = await Promise.all([
 		getUserFromSession(),

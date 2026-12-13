@@ -7,21 +7,29 @@ import { getUser } from '@/services/api/users'
 import { User } from '@prisma/client'
 import Link from 'next/link'
 
+type ReportTargetPost = Awaited<ReturnType<typeof getPostById>>
+type ReportTargetComment = Awaited<ReturnType<typeof getCommentById>>
+type ReportTargetUser = Awaited<ReturnType<typeof getUser>>
 
-export default async function ReportDetailPage({ params }: { params: { reportId: string } }) {
+export default async function ReportDetailPage({ params }: { params: Promise<{ reportId: string }> }) {
 
-	const report = await getReportById({ id: params.reportId })
+	const { reportId } = await params
+	const report = await getReportById({ id: reportId })
 
 	if (!report) {
 		return <p className='h-full grid justify-center items-center pb-12 text-4xl text-red-500'>Error 404: Report not found</p>
 	}
 
+	const post = report.entityType === 'POST' ? await getPostById(report.entityId) : null
+	const comment = report.entityType === 'COMMENT' ? await getCommentById(report.entityId) : null
+	const targetUser = report.entityType === 'USER' ? await getUser({ where: { id: report.entityId } }) : null
+
 	return (
 		<>
 			<h1 className='text-3xl mb-4'>Report Detail</h1>
-			{report.entityType === 'POST' && <PostReportDetailCard report={report} />}
-			{report.entityType === 'COMMENT' && <CommentReportDetailCard report={report} />}
-			{report.entityType === 'USER' && <UserReportDetailCard report={report} />}
+			{report.entityType === 'POST' && <PostReportDetailCard report={report} post={post} />}
+			{report.entityType === 'COMMENT' && <CommentReportDetailCard report={report} comment={comment} />}
+			{report.entityType === 'USER' && <UserReportDetailCard report={report} targetUser={targetUser} />}
 		</>
 	)
 }
@@ -36,11 +44,10 @@ interface PostReportDetailCardProps {
 		entityId: string
 		reason: string
 	}
+	post: ReportTargetPost
 }
 
-async function PostReportDetailCard({ report }: PostReportDetailCardProps) {
-
-	const post = await getPostById(report.entityId)
+function PostReportDetailCard({ report, post }: PostReportDetailCardProps) {
 
 	if (!post) {
 		return <p className='h-full grid justify-center items-center pb-12 text-4xl text-red-500'>Error 404: Post not found</p>
@@ -93,11 +100,10 @@ interface CommentReportDetailCardProps {
 		entityId: string
 		reason: string
 	}
+	comment: ReportTargetComment
 }
 
-async function CommentReportDetailCard({ report }: CommentReportDetailCardProps) {
-
-	const comment = await getCommentById(report.entityId)
+function CommentReportDetailCard({ report, comment }: CommentReportDetailCardProps) {
 
 	if (!comment) {
 		return <p className='h-full grid justify-center items-center pb-12 text-4xl text-red-500'>Error 404: Post not found</p>
@@ -145,11 +151,10 @@ interface UserReportDetailCardProps {
 		entityId: string
 		reason: string
 	}
+	targetUser: ReportTargetUser
 }
 
-async function UserReportDetailCard({ report }: UserReportDetailCardProps) {
-
-	const targetUser = await getUser({ where: { id: report.entityId } })
+function UserReportDetailCard({ report, targetUser }: UserReportDetailCardProps) {
 
 	if (!targetUser) {
 		return <p className='h-full grid justify-center items-center pb-12 text-4xl text-red-500'>Error 404: Reported User not found</p>

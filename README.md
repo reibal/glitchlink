@@ -4,7 +4,7 @@
 
 **A social network for gamers — find your squad, share your moments, and play together.**
 
-[![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Prisma](https://img.shields.io/badge/Prisma-5-2D3748?logo=prisma&logoColor=white)](https://www.prisma.io)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org)
@@ -38,7 +38,7 @@ GlitchLink is a place for gamers to meet, show off their game collection, post a
 
 | Layer | Choice |
 |---|---|
-| Framework | Next.js 14 (App Router, React Server Components) |
+| Framework | Next.js 15 (App Router, React Server Components) + React 19 |
 | Language | TypeScript |
 | Styling | Tailwind CSS + shadcn/ui |
 | Database | PostgreSQL |
@@ -97,8 +97,8 @@ src/
 
 ### Prerequisites
 
-- **Node.js 20+**
-- **pnpm 9+** (the repo uses `pnpm-workspace.yaml` to allow Prisma and bcrypt build scripts)
+- **Node.js 22+**
+- **pnpm 11+** (pinned via `packageManager`; the repo uses `pnpm-workspace.yaml` to allow Prisma and bcrypt build scripts)
 - **PostgreSQL** (local or hosted)
 - A [Pusher Channels](https://dashboard.pusher.com) app
 - A [Cloudinary](https://cloudinary.com) account with an upload preset named `glitchlink`

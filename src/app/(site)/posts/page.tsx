@@ -6,10 +6,10 @@ import { Container } from '@/components/common/Container'
 import { PostsList } from '@/components/posts/PostsList'
 import { PostsListFallback } from '@/components/posts/PostsListFallback'
 
-export default async function PostsPage({ searchParams }: { searchParams: { hashtag?: string } }) {
+export default async function PostsPage({ searchParams }: { searchParams: Promise<{ hashtag?: string }> }) {
 
 	const user = await getUserFromSession()
-	const { hashtag } = searchParams
+	const { hashtag } = await searchParams
 
 	return (
 		<Container asSection className='mt-4 max-w-[760px]'>

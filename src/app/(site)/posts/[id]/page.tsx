@@ -4,9 +4,9 @@ import { Post } from '@/components/posts/Post'
 import { getPostById } from '@/services/api/posts'
 import { getUserFromSession } from '@/services/auth'
 
-export default async function PostDetailPage({ params }: { params: { id: string } }) {
+export default async function PostDetailPage({ params }: { params: Promise<{ id: string }> }) {
 
-	const postId = params.id
+	const { id: postId } = await params
 	const post = await getPostById(postId)
 	if (!post) return <Container asSection className='mt-8 text-xl text-center italic opacity-80'>404: Post not found</Container>
 

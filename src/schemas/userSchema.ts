@@ -113,3 +113,17 @@ export const passwordChangeSchema = z.object({
 })
 
 export type PasswordChangeSchema = z.infer<typeof passwordChangeSchema>
+
+
+// Fields a user is allowed to update on their own profile.
+// Unknown keys (password, status, id, etc.) are rejected by .strict().
+export const updateUserSchema = z.object({
+	username: z.string()
+		.min(3, { message: "Username must be at least 3 characters long." })
+		.regex(/^[a-zA-Z0-9_]+$/, { message: "Username can only contain letters, numbers and underscores." }),
+	name: z.string().min(3, { message: "Name must be at least 3 characters long." }),
+	email: z.string().email({ message: "Invalid email." }),
+	avatar: z.string().url({ message: "Invalid avatar URL." })
+}).partial().strict()
+
+export type UpdateUserSchema = z.infer<typeof updateUserSchema>

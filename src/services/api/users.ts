@@ -5,6 +5,7 @@ import { Prisma, SocialLinkStatus } from '@prisma/client'
 import bcrypt from 'bcrypt'
 import { getUserFromSession } from '../auth'
 import { SocialLinkDetailedStatus, UserPublicInfo } from '@/types'
+import { updateUserSchema } from '@/schemas/userSchema'
 
 /** Attempts to create a user in the DB, or throws an error in case it cannot create it */
 export async function createUser({ username, password, name, email }: Prisma.UserCreateInput) {
@@ -44,13 +45,19 @@ export async function attemptLogin(username: string, password: string) {
 	}
 }
 
-export async function updateUser({ data }: { data: Prisma.UserUpdateInput }) {
+export async function updateUser({ data }: { data: unknown }) {
 	const user = await getUserFromSession()
 	if (!user) throw new Error('No user logged.')
 
+	// Only allow editing the user's own public profile fields.
+	// Reject any extra keys (password, status, id, relations, ...) at runtime.
+	const parsed = updateUserSchema.safeParse(data)
+	if (!parsed.success) throw new Error('Invalid user data.')
+
 	return await prisma.user.update({
 		where: { id: user.id },
-		data
+		data: parsed.data,
+		select: { id: true, username: true, name: true, email: true, avatar: true }
 	})
 
 }

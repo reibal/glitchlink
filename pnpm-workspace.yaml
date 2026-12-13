@@ -6,3 +6,11 @@ allowBuilds:
   '@prisma/engines': true
   bcrypt: true
   prisma: true
+
+# Security fixes for transitive dev dependencies (eslint / glob / bcrypt tooling).
+# 1.x and 2.x are pinned separately because minimatch@3 and minimatch@9
+# require different major versions of brace-expansion.
+overrides:
+  cross-spawn: ^7.1.2
+  brace-expansion@1: ^1.1.22
+  brace-expansion@2: ^2.1.8

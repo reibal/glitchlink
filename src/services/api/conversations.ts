@@ -1,6 +1,7 @@
 'use server'
 
 import prisma from '@/lib/db'
+import { Prisma } from '@prisma/client'
 import { getUserFromSession } from '../auth'
 import { getUser } from './users'
 import { sendMessageToPusher } from '../pusherServer'
@@ -145,10 +146,18 @@ export async function sendMessage({ conversationId, messageContent }: { conversa
 	const loggedUser = await getUserFromSession()
 	if (!loggedUser || !loggedUser.id) throw new Error('User not logged in')
 
-	// Create the message and update the lastMessageAt field of the conversation
+	// Create the message and update the lastMessageAt field of the conversation.
+	// The where clause also requires the logged user to be a participant, so
+	// nobody can post into someone else's conversation.
 	try {
 		const result = await prisma.conversation.update({
-			where: { id: conversationId },
+			where: {
+				id: conversationId,
+				OR: [
+					{ userAId: loggedUser.id },
+					{ userBId: loggedUser.id }
+				]
+			},
 			data: {
 				lastMessageAt: new Date(),
 				messages: {
@@ -175,6 +184,10 @@ export async function sendMessage({ conversationId, messageContent }: { conversa
 		// - End of Pusher Logic -
 		return result
 	} catch (error) {
+		// P2025 = record not found. Here it also covers "not a participant".
+		if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
+			return null
+		}
 		console.error('Failed to send the message:', error)
 		throw error
 	}

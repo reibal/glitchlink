@@ -20,3 +20,8 @@ export async function isLoggedUserAdmin() {
 	if (!user) return false
 	return user.id === ADMIN_ID
 }
+
+export async function requireAdmin() {
+	const isAdmin = await isLoggedUserAdmin()
+	if (!isAdmin) throw new Error('Admin access required.')
+}

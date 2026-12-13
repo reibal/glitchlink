@@ -1,7 +1,7 @@
 'use server'
 
 import prisma from '@/lib/db'
-import { getUserFromSession, isLoggedUserAdmin } from '../auth'
+import { getUserFromSession, requireAdmin } from '../auth'
 import { ReportEntityType } from '@prisma/client'
 
 interface ReportCreationData {
@@ -32,7 +32,7 @@ export async function createReport({ reason, entityType, entityId }: ReportCreat
 
 export async function getReports() {
 
-	if (!isLoggedUserAdmin()) return null
+	await requireAdmin()
 
 	return await prisma.report.findMany({
 		include: {
@@ -43,6 +43,8 @@ export async function getReports() {
 }
 
 export async function getReportById({ id }: { id: string }) {
+	await requireAdmin()
+
 	return await prisma.report.findUnique({
 		where: { id },
 		include: {

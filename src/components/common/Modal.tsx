@@ -78,7 +78,7 @@ export function ModalOpener({
 							</Button>
 						)}
 						{(onConfirm || closeOnConfirm) && (
-							<Button onClick={handleConfirm} disabled={disableConfirmButton} className='disabled:opacity-60'>
+							<Button onClick={handleConfirm} disabled={disableConfirmButton} data-testid='modal-confirm' className='disabled:opacity-60'>
 								{confirmText || 'Confirm'}
 							</Button>
 						)}

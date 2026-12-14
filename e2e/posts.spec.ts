@@ -41,7 +41,7 @@ test.describe('posts', () => {
 		await post.getByRole('button', { name: 'Comment', exact: true }).click()
 		await expect(post.getByText(comment)).toBeVisible()
 
-		await post.getByRole('button', { name: 'Open context menu' }).click()
+		await post.getByRole('button', { name: 'Open context menu' }).first().click()
 		await page.getByRole('button', { name: 'Edit Post' }).click()
 		const updated = `${content} updated`
 		await page.getByPlaceholder('Update your post here...').fill(updated)
@@ -51,7 +51,7 @@ test.describe('posts', () => {
 		await expect(updatedPost).toBeVisible()
 
 		page.once('dialog', (dialog) => dialog.accept())
-		await updatedPost.getByRole('button', { name: 'Open context menu' }).click()
+		await updatedPost.getByRole('button', { name: 'Open context menu' }).first().click()
 		await page.getByRole('button', { name: 'Delete Post' }).click()
 		await expect(page.getByText(updated)).toHaveCount(0)
 	})

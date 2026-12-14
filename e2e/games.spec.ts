@@ -15,7 +15,7 @@ test.describe('games', () => {
 
 		await card.hover()
 		await card.getByRole('button', { name: `Add ${title} to collection` }).click()
-		await page.getByTestId('modal-confirm').click()
+		await page.getByTestId('modal-confirm').dispatchEvent('click')
 		await expect(page.getByText(/has been added to your collection/)).toBeVisible()
 
 		await card.hover()

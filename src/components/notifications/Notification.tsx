@@ -71,12 +71,12 @@ function NotificationWrapper({ href, notification, children }: { href: string, n
 				<span className='flex gap-3'>
 					{
 						!notification.read && (
-							<button onClick={handleMarkAsRead}>
+							<button onClick={handleMarkAsRead} aria-label='Mark as read'>
 								<BookOpenCheckIcon size={24} className='text-grey-400 cursor-pointer' />
 							</button>
 						)
 					}
-					<button onClick={handleDelete}>
+					<button onClick={handleDelete} aria-label='Delete notification'>
 						<XIcon size={24} className='text-grey-400 cursor-pointer' />
 					</button>
 				</span>

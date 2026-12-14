@@ -63,6 +63,7 @@ export function AddGameToCollectionButton({ externalId, title, className }: { ex
 			disableCancelButton={isLoading}
 		>
 			<Button
+				aria-label={`Add ${title} to collection`}
 				variant='secondary'
 				className={`w-full text-sm overflow-hidden invisible h-0 p-0 select-none
 					group-hover:h-9 group-hover:visible group-hover:p-2 group-hover:mt-2

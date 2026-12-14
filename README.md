@@ -13,7 +13,7 @@
 
 </div>
 
-> **Heads up:** GlitchLink is a mock/portfolio project. It is a real, working app, but it is not a production-grade social platform (yet).
+> **Heads up:** GlitchLink is a mock/portfolio project. It is a real, working app, but it is not a production-grade social platform.
 
 GlitchLink is a place for gamers to meet, show off their game collection, post about what they are playing, and slide into each other's DMs. It was built to practice full-stack Next.js: server components, server actions, REST route handlers, auth, real-time updates, file uploads, and database design.
 
@@ -173,6 +173,58 @@ Copy `.env.example` to `.env` and fill these in:
 | `pnpm check` | Type-check + lint |
 | `pnpm prisma migrate dev` | Apply migrations in development |
 | `pnpm prisma studio` | Open Prisma Studio |
+| `pnpm test:e2e` | Run the Playwright end-to-end suite |
+| `pnpm test:e2e:ui` | Run Playwright in UI mode |
+| `pnpm test:e2e:report` | Open the last Playwright HTML report |
+| `pnpm test:e2e:install` | Install the Chromium browser for Playwright |
+
+---
+
+## 🧪 End-to-end tests
+
+The `e2e/` folder contains Playwright tests for auth, posts, profiles, friendships, messaging, notifications, and games.
+
+Playwright uses its own `.env.e2e` file, not the app's `.env`:
+
+```bash
+pnpm test:e2e:install
+cp .env.e2e.example .env.e2e
+# set E2E_BASE_URL=https://your-preview.vercel.app in .env.e2e
+pnpm test:e2e
+```
+
+With `E2E_BASE_URL` set, the tests run **from your machine against the remote deployment** — Playwright does not start `pnpm dev`.
+
+To run against a local dev server instead:
+
+```bash
+E2E_BASE_URL= pnpm test:e2e
+```
+
+(shell env wins over `.env.e2e`; without a URL Playwright starts `pnpm dev` and forces `NEXTAUTH_URL=http://localhost:3000`).
+
+- If the Vercel deployment has **Deployment Protection**, set `VERCEL_AUTOMATION_BYPASS_SECRET` in `.env.e2e`.
+- Each test registers a unique `e2e_*` user, so the suite is repeatable — but run it against a **preview/staging database**, not production.
+- Tests create posts, comments, messages, reports, and users. Use the cleanup command below.
+- Admin-panel tests are intentionally not included yet.
+
+Useful flags:
+
+```bash
+pnpm test:e2e --headed          # watch the browser
+pnpm test:e2e e2e/posts.spec.ts # run one spec
+pnpm test:e2e --grep "messages" # run matching tests
+```
+
+### Cleaning up test users
+
+```bash
+pnpm db:delete-test-users              # dry run: e2e_ / auth_ / authbad_
+pnpm db:delete-test-users --apply      # delete them and their data
+pnpm db:delete-test-users debug --apply # custom username prefix
+```
+
+The script connects with `DATABASE_URL` from `.env`, prints the database host, and deletes dependent reports, notifications, comments, posts, social links, and conversations before deleting the users.
 
 ---
 
@@ -195,7 +247,7 @@ Remember that `ADMIN_ID` must match a real user in the production database.
 
 - The **RAWG API key is hardcoded** in `src/services/api/videoGamesExternalApi.ts` and should be moved to an environment variable.
 - The **admin panel is not actively maintained**.
-- There are **no automated tests** yet.
+- There are **no automated unit tests** yet.
 - Search results from RAWG are not always precise, so some searches return filler before the game you want.
 - Account statuses (`PENDING`, `PAUSED`, `BANNED`, `DELETED`) exist in the schema but are not enforced during login yet.
 

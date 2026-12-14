@@ -25,6 +25,7 @@ export function VideoGameCard({ localId, externalId, title, imageUrl, isOwned = 
 
 	return (
 		<Card
+			data-testid='game-card'
 			className={`relative overflow-hidden group h-[260px] md:h-[320px] transition-all duration-200 ease-in-out transform hover:scale-105 ${className}`}
 		>
 			<img
@@ -45,7 +46,7 @@ export function VideoGameCard({ localId, externalId, title, imageUrl, isOwned = 
 					group-hover:h-9 group-hover:visible group-hover:p-2 group-hover:mt-2
 					transition-all duration-300 ease-in-out bg-black hover:bg-slate-900 border border-white/80 text-white
 					first:col-span-3'>
-						<Link href={detailUrl}>
+						<Link href={detailUrl} aria-label={`View ${title}`}>
 							<EyeIcon className='size-6' />
 						</Link>
 					</Button>

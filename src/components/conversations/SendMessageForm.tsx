@@ -37,7 +37,7 @@ export function SendMessageForm({ loggedUser }: { loggedUser: UserPublicInfo }) 
 					onChange={handleChangeMessageInput}
 					className="flex-1 text-lg md:text-sm py-5 md:py-4 bg-gray-800 text-white border-gray-600 placeholder:text-white/60"
 				/>
-				<Button type="submit" className="ml-2 h-full border border-gray-400/80">
+				<Button type="submit" aria-label="Send message" className="ml-2 h-full border border-gray-400/80">
 					<SendIcon className="size-5 md:size-4" />
 				</Button>
 			</div>

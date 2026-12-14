@@ -26,6 +26,7 @@ export function RemoveGameFromCollectionButton({ title, localId, className }: { 
 	return (
 		<Button
 			onClick={handleSubmit}
+			aria-label={`Remove ${title} from collection`}
 			variant='secondary'
 			className={`w-full text-sm overflow-hidden invisible h-0 p-0 select-none
 					group-hover:h-9 group-hover:visible group-hover:p-2 group-hover:mt-2

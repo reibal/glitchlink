@@ -28,8 +28,10 @@ yarn-error.log*
 # local env files
 .env
 .env*.local
-# ...but keep the documented template
+.env.e2e
+# ...but keep the documented templates
 !.env.example
+!.env.e2e.example
 
 # vercel
 .vercel
@@ -37,6 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
 
 # queries file (it's used in dev only)
 *.http

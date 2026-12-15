@@ -11,12 +11,12 @@ export const registerSchema = z.object({
 	password: z.string().min(4, { message: "Password must contain at least 4 characters." }),
 	confirmPassword: z.string(),
 	name: z.string().min(3, { message: "Name must be at least 3 characters long." }),
-	email: z.string().email({ message: "Invalid email." })
+	email: z.email({ message: "Invalid email." })
 }).superRefine((data, ctx) => {
 	// Prevent users from being all spaces or too short by abusing spaces
 	if(data.username.trim().length !== data.username.length) {
 		ctx.addIssue({
-			code: z.ZodIssueCode.custom,
+			code: "custom",
 			message: "Username cannot start or end with spaces.",
 			path: ["username"]
 		})
@@ -24,7 +24,7 @@ export const registerSchema = z.object({
 	// Force first character to be a letter
 	if (data.username.length > 0 && !data.username[0].match(/[a-zA-Z]/)) {
 		ctx.addIssue({
-			code: z.ZodIssueCode.custom,
+			code: "custom",
 			message: "Username must start with a letter.",
 			path: ["username"]
 		})
@@ -32,14 +32,14 @@ export const registerSchema = z.object({
 	// Prevent usernames that lead to impersonation or conflicts with routes
 	if (invalidUsernames.includes(data.username.toLowerCase())) {
 		ctx.addIssue({
-			code: z.ZodIssueCode.custom,
+			code: "custom",
 			message: "Invalid username.",
 			path: ["username"]
 		})
 	}
 	if (data.password !== data.confirmPassword) {
 		ctx.addIssue({
-			code: z.ZodIssueCode.custom,
+			code: "custom",
 			message: "Passwords do not match.",
 			path: ["confirmPassword"]
 		})
@@ -60,12 +60,12 @@ export const basicInfoSchema = z.object({
 		// Regex: username can only contain letters, numbers and underscores.
 		.regex(/^[a-zA-Z0-9_]+$/, { message: "Username can only contain letters, numbers and underscores." }),
 	name: z.string().min(3, { message: "Name must be at least 3 characters long." }),
-	email: z.string().email({ message: "Invalid email." })
+	email: z.email({ message: "Invalid email." })
 }).superRefine((data, ctx) => {
 	// Prevent users from being all spaces or too short by abusing spaces
 	if(data.username.trim().length !== data.username.length) {
 		ctx.addIssue({
-			code: z.ZodIssueCode.custom,
+			code: "custom",
 			message: "Username cannot start or end with spaces.",
 			path: ["username"]
 		})
@@ -73,7 +73,7 @@ export const basicInfoSchema = z.object({
 	// Force first character to be a letter
 	if (data.username.length > 0 && !data.username[0].match(/[a-zA-Z]/)) {
 		ctx.addIssue({
-			code: z.ZodIssueCode.custom,
+			code: "custom",
 			message: "Username must start with a letter.",
 			path: ["username"]
 		})
@@ -81,7 +81,7 @@ export const basicInfoSchema = z.object({
 	// Prevent usernames that lead to impersonation or conflicts with routes
 	if (invalidUsernames.includes(data.username.toLowerCase())) {
 		ctx.addIssue({
-			code: z.ZodIssueCode.custom,
+			code: "custom",
 			message: "Invalid username.",
 			path: ["username"]
 		})
@@ -102,7 +102,7 @@ export const passwordChangeSchema = z.object({
 }).superRefine((data, ctx) => {
 	if (data.newPassword !== data.confirmNewPassword) {
 		ctx.addIssue({
-			code: z.ZodIssueCode.custom,
+			code: "custom",
 			message: "Passwords do not match.",
 			path: ["confirmNewPassword"]
 		})
@@ -119,8 +119,8 @@ export const updateUserSchema = z.object({
 		.min(3, { message: "Username must be at least 3 characters long." })
 		.regex(/^[a-zA-Z0-9_]+$/, { message: "Username can only contain letters, numbers and underscores." }),
 	name: z.string().min(3, { message: "Name must be at least 3 characters long." }),
-	email: z.string().email({ message: "Invalid email." }),
-	avatar: z.string().url({ message: "Invalid avatar URL." })
+	email: z.email({ message: "Invalid email." }),
+	avatar: z.url({ message: "Invalid avatar URL." })
 }).partial().strict()
 
 export type UpdateUserSchema = z.infer<typeof updateUserSchema>

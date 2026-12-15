@@ -44,7 +44,6 @@ export const registerSchema = z.object({
 			path: ["confirmPassword"]
 		})
 	}
-	return null
 }).transform(data => ({
 	...data,
 	username: data.username.trim(),
@@ -87,7 +86,6 @@ export const basicInfoSchema = z.object({
 			path: ["username"]
 		})
 	}
-	return null
 }).transform(data => ({
 	username: data.username.trim(),
 	name: data.name.trim(),
@@ -109,7 +107,6 @@ export const passwordChangeSchema = z.object({
 			path: ["confirmNewPassword"]
 		})
 	}
-	return null
 })
 
 export type PasswordChangeSchema = z.infer<typeof passwordChangeSchema>
